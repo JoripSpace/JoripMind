@@ -3,7 +3,7 @@ import {makeWater} from './water.js'
 import {makeLife} from './life.js'
 import {makeLetters} from './letters.js'
 
-const MAX_PIXELS=1.5e6,REST=16 // REST: 손대지 않으면 멈추는 시간(초)
+const MAX_PIXELS=4e6,REST=16 // REST: 손대지 않으면 멈추는 시간(초)
 const INK='#12343a',FOAM='#f4efe2',SHALLOW='#93c4b9'
 const root=document.documentElement,clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
 const font=size=>`500 ${size}px Hahmlet, serif`
@@ -27,7 +27,7 @@ async function start(){
 
  function measure(){
   size={w:canvas.clientWidth||1,h:canvas.clientHeight||1}
-  ratio=Math.min(devicePixelRatio,2,Math.sqrt(MAX_PIXELS/(size.w*size.h)))*detail
+  ratio=Math.max(Math.min(devicePixelRatio,1),Math.min(devicePixelRatio,2,Math.sqrt(MAX_PIXELS/(size.w*size.h)))*detail) // 글자가 흐려지지 않게 화면 픽셀보다 낮추지 않는다
   canvas.width=Math.round(size.w*ratio);canvas.height=Math.round(size.h*ratio)
   sea=page(line);heroEnd=page(hero)+hero.offsetHeight
   water.resize(size.w,sea)
