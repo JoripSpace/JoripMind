@@ -1,7 +1,7 @@
 // 홈페이지에 쓰는 게시판 글과 신청 양식을 한 번에 읽는다.
 export type BoardItem={slug:string;title:string;excerpt:string;fields:Record<string,string>}
 export type FormField={key:string;label:string;type:string;required:boolean;options?:string[]}
-export type SiteForm={version:string;title:string;description:string;consentText:string;state:string;fields:FormField[]}
+export type SiteForm={version:number;title:string;description:string;consentText:string;state:string;fields:FormField[]}
 export type SiteData={boards:Record<string,BoardItem[]>;form:SiteForm|null}
 
 const BOARD_SLUGS=['info','thoughts','areas','people','steps','secrets'] as const
@@ -25,6 +25,6 @@ export async function loadSiteData(db:D1Database):Promise<SiteData>{
  const row=await db.prepare(
   `SELECT title,description,fields_json,consent_text,enabled,updated_at FROM forms WHERE id='consultation' LIMIT 1`
  ).first<{title:string;description:string|null;fields_json:string;consent_text:string|null;enabled:number;updated_at:number}>()
- const form=row?.enabled?{version:String(row.updated_at||1),title:row.title,description:row.description||'',consentText:row.consent_text||'',state:'open',fields:JSON.parse(row.fields_json||'[]') as FormField[]}:null
+ const form=row?.enabled?{version:row.updated_at,title:row.title,description:row.description||'',consentText:row.consent_text||'',state:'open',fields:JSON.parse(row.fields_json||'[]') as FormField[]}:null
  return {boards,form}
 }

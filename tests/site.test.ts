@@ -59,7 +59,9 @@ test('화면의 각 구역이 읽는 게시판에 글과 입력 항목이 있다
 test('신청 내용은 동의한 경우에만 접수되고 암호화되어 저장된다',async()=>{
  const {sqlite,close,call}=setup()
  try{
-  const {data}=await (await call('/api/cms/v1/forms/consultation')).json()
+  // 화면이 실제로 보내는 값으로 확인한다: 페이지에 담긴 양식 버전이 접수 API와 맞아야 한다.
+  const page=await (await call('/')).text()
+  const data=JSON.parse(page.match(/<script id="site-data" type="application\/json">([\s\S]*?)<\/script>/)![1]).form
   assert.equal(data.state,'open')
   const sample:Record<string,string>={tel:'010-1234-5678'}
   const values=Object.fromEntries(data.fields.map((f:{key:string,type:string,options:string[]})=>[f.key,f.type==='select'?f.options[0]:sample[f.type]??'홍길동']))
