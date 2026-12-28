@@ -2,7 +2,7 @@
   "schema_version": 1,
   "slug": "jorip-mind",
   "name": "심리상담센터 Jorip",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "심리상담센터를 위한 홈페이지 템플릿입니다. 마음에 걸린 말을 적으면 글자가 물 위에 떴다가 천천히 가라앉고, 페이지를 따라 내려가면 상담 분야와 상담사를 만나 상담을 신청합니다.",
   "category": "business",
   "source_root": ".",
